@@ -1,0 +1,6 @@
+# requirements.txt
+flask
+flask_sqlalchemy
+flask_login
+validators
+werkzeug

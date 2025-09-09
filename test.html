@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+    <style>
+        body {
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            background-repeat: repeat;
+            position: relative;
+            background-image: url('asfalt-dark.png');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            background: #222f3e;
+        }
+
+        /* Cool Overlay */
+
+
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+            /* Ensure the content is on top of overlay */
+        }
+
+        /* Column Styles */
+        .column {
+            background: #222f3e;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .column-left {
+            flex: 20%;
+            min-width: 200px;
+            max-width: 250px;
+            background: #222f3e;
+            color: white;
+            position: relative;
+        }
+
+        .column-middle {
+            margin: 10px 10px 10px 10px;
+            flex: 60%;
+            background-color: #ffffff;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgb(0, 0, 0);
+        }
+
+        .column-right {
+            flex: 20%;
+            min-width: 200px;
+            max-width: 250px;
+            background: #222f3e;
+            color: white;
+            position: relative;
+        }
+
+        /* Left Column Header */
+        .left-right-div1 {
+            margin: 30px 15px 10px 15px;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            font-size: 14.5px;
+            font-weight: bold;
+            background: rgb(7, 134, 109);
+            border-radius: 10px;
+        }
+
+        /* Navigation Panel */
+        .nav-panel {
+            user-select: none;
+            padding: 20px 30px 12px 15px;
+            align-items: center;
+        }
+
+        .nav-description {
+            display: block;
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.3s ease, left 0.3s ease;
+            pointer-events: none;
+            font-size: 10px;
+        }
+
+        .nav-panel ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-panel ul li {
+            margin: 15px 0;
+        }
+
+        .nav-panel ul li a {
+            position: relative;
+            overflow: hidden;
+
+        }
+
+        .nav-panel ul li a {
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: white;
+            font-size: 12px;
+            /* display: flex; */
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 6px;
+            transition: 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-panel ul li a i {
+            font-size: 18px;
+        }
+
+        .nav-panel ul li a:hover {
+            background: #16a085;
+            transform: scale(1.15);
+        }
+
+        .nav-panel ul li a:hover .nav-description {
+            opacity: 1;
+            left: 110%;
+        }
+
+        /* Middle Column Header */
+        .middle-div1 {
+            height: 50px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            font-weight: bold;
+            font-size: 20px;
+            background-color: #ffffff;
+            color: #222f3e;
+            border-bottom: 4px solid #1b2530;
+        }
+
+        .middle-div1 p {
+            font-size: 24px;
+            color: #222f3e;
+        }
+
+        /* Dashboard Content */
+        .dashboard {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard h3 {
+            color: #222f3e;
+        }
+
+        /* Live class schedule */
+        table {
+            width: 98%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgb(7, 134, 109);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .time {
+            font-size: 12px;
+        }
+
+        .join-button {
+            user-select: none;
+            background: #c20909;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .join-button:hover {
+            background-color: #11a051;
+        }
+
+        .class-title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        /* Right Column Content */
+        .left-right-div2 {
+            margin: 30px 15px 10px 15px;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            font-size: 14.5px;
+            font-weight: bold;
+            background: rgb(7, 134, 109);
+            border-radius: 10px;
+        }
+
+        .column-right h2 {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: white;
+        }
+
+        .column-right p {
+            font-size: 16px;
+            color: #f0f0f0;
+            text-align: center;
+        }
+
+        /* Compact Calendar Widget */
+        .intern-calendar-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .calendar {
+            width: 35%;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header button {
+            background: #222f3e;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .calendar-header button:hover {
+            background-color: #16a085;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            font-size: 11px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 8px;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background-color: red;
+            color: rgb(0, 0, 0);
+            transform: scale(1.12);
+        }
+
+        .calendar-day.today {
+            background-color: #16a085;
+            color: white;
+        }
+
+        .calendar-day.empty {
+            background-color: transparent;
+            cursor: default;
+        }
+
+        .calendar-header span {
+            font-weight: bold;
+        }
+
+        .placement-internship {
+            background: #f9f9f9;
+            padding: 15px;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            order: 1;
+
+        }
+
+
+        .placement-internship h2 {
+            color: #222f3e;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .placement-internship ul {
+            list-style: none;
+            padding: 0;
+            color: #555;
+        }
+
+        .placement-internship ul li {
+            margin-bottom: 10px;
+        }
+
+        .placement-internship .view-more {
+            user-select: none;
+            display: inline-block;
+            padding: 8px 16px;
+            background: #16a085;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .placement-internship .view-more:hover {
+            background: #0e705f;
+        }
+
+        .apply-button-intern {
+            user-select: none;
+            background: #16a085;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .apply-button-intern:hover {
+            background-color: #11a051;
+        }
+    </style>
+    <div class="overlay"></div> <!-- Overlay effect -->
+    <div class="container">
+        <!-- Left Column -->
+        <div class="column column-left">
+            <div class="left-right-div1">
+                <p>CAMPUS LIFE MANAGEMENT</p>
+            </div>
+            <!-- Navigation Panel -->
+            <div class="nav-panel">
+                <ul>
+                    <li><a href="#"><i class="fas fa-book"></i> Marksheet
+                            <span class="nav-description">View your academic performance</span>
+                        </a></li>
+                    <li><a href="#"><i class="fas fa-calendar-check"></i> Attendance
+                            <span class="nav-description">Check your attendance record</span>
+                        </a></li>
+                    <li><a href="#"><i class="fas fa-calendar"></i> Events
+                            <span class="nav-description">Upcoming campus events</span>
+                        </a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Chat Group
+                            <span class="nav-description">Connect with classmates</span>
+                        </a></li>
+                    <li><a href="#"><i class="fas fa-graduation-cap"></i> Learning Tab
+                            <span class="nav-description">Access educational resources</span>
+                        </a></li>
+                    <li><a href="#"><i class="fas fa-book-reader"></i> Library
+                            <span class="nav-description">Explore library materials</span>
+                        </a></li>
+                    <li><a href="#"><i class="fas fa-map"></i> Book Tracking
+                            <span class="nav-description">Track borrowed books</span>
+                        </a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Middle Column -->
+        <div class="column column-middle">
+            <div class="middle-div1">
+                <p>STUDENT DASHBOARD</p>
+            </div>
+            <div class="dashboard">
+                <h3>Welcome Back, dfgdfg!</h3>
+                <div class="intern-calendar-container">
+                    <div class="placement-internship">
+                        <h2>Placement & Internship</h2>
+                        <ul>
+                            <li><strong>Company:</strong> Infosys <br> <strong>Role:</strong> Software Engineer Intern
+                                <a href="#" class="apply-button-intern">Apply</a>
+                            </li>
+                            <li><strong>Company:</strong> TCS <br> <strong>Role:</strong> Data Analyst
+                                <a href="#" class="apply-button-intern">Apply</a>
+                            </li>
+                            <li><strong>Company:</strong> Wipro <br> <strong>Role:</strong> Web Developer Intern
+                                <a href="#" class="apply-button-intern">Apply</a>
+                            </li>
+                        </ul>
+                        <a href="#" class="view-more">View More</a>
+                    </div>
+
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <h4 id="current-month">February 2025</h4>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- Calendar grid will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2>Live Class Schedule</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Class</th>
+                        <th>Faculty</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monday</td>
+                        <td class="time">9:00 AM - 10:00 AM</td>
+                        <td><span class="class-title">Introduction to Python</span></td>
+                        <td>Bhawna Sinha</td>
+                        <td><a href="#" class="join-button">Join</a></td>
+                    </tr>
+                    <tr>
+                        <td>Tuesday</td>
+                        <td class="time">11:00 AM - 12:00 PM</td>
+                        <td><span class="class-title">Web Development Basics</span></td>
+                        <td>Er. Pravin Kumar</td>
+                        <td><a href="#" class="join-button">Join</a></td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td class="time">10:00 AM - 11:00 AM</td>
+                        <td><span class="class-title">Data Science Fundamentals</span></td>
+                        <td>Er. Sushmita Chakarawati</td>
+                        <td><a href="#" class="join-button">Join</a></td>
+                    </tr>
+                    <tr>
+                        <td>Thursday</td>
+                        <td class="time">2:00 PM - 3:00 PM</td>
+                        <td><span class="class-title">Advanced Java Programming</span></td>
+                        <td>Er. Braj Kishor Prasad</td>
+                        <td><a href="#" class="join-button">Join</a></td>
+                    </tr>
+                    <tr>
+                        <td>Friday</td>
+                        <td class="time">1:00 PM - 2:00 PM</td>
+                        <td><span class="class-title">Mobile App Development</span></td>
+                        <td>Er. Punam Lahkra</td>
+                        <td><a href="#" class="join-button">Join</a></td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td class="time">1:00 PM - 2:00 PM</td>
+                        <td><span class="class-title">DBMS (Database Management System)</span></td>
+                        <td>Er. Sahily Tabassum</td>
+                        <td><a href="#" class="join-button">Join</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="column column-right">
+        <div class="left-right-div2">
+            <h2>PORTFOLIO</h2>
+        </div>
+        <div class="nav-panel">
+            <ul>
+
+                <li><a href="#">Basic Details</a></li>
+                <li><a href="#">Department</a></li>
+                <li><a href="#">Quiz Score</a></li>
+                <li><a href="#">Event</a></li>
+                <li><a href="#">Skill Virtual Badges</a></li>
+            </ul>
+        </div>
+    </div>
+    </div>
+
+    <footer>
+        <h4>Designed By dgfdfg</h4>
+    </footer>
+
+    <script>
+        const calendarGrid = document.getElementById('calendar-grid');
+        const currentMonthElement = document.getElementById('current-month');
+        const prevMonthButton = document.getElementById('prev-month');
+        const nextMonthButton = document.getElementById('next-month');
+
+        let currentDate = new Date(2025, 1);
+
+        function renderCalendar(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+
+            currentMonthElement.textContent = `${firstDay.toLocaleString('default', { month: 'long' })} ${year}`;
+
+            calendarGrid.innerHTML = '';
+
+            // Day Names Header
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.classList.add('calendar-day', 'empty');
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+
+            // Fill empty days
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.classList.add('calendar-day', 'empty');
+                calendarGrid.appendChild(emptyDay);
+            }
+
+            // Fill days of the month
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.classList.add('calendar-day');
+                day.textContent = i;
+
+                // Highlight today
+                if (i === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear()) {
+                    day.classList.add('today');
+                }
+
+                calendarGrid.appendChild(day);
+            }
+        }
+
+        prevMonthButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar(currentDate);
+        });
+
+        nextMonthButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar(currentDate);
+        });
+
+        // Initial render
+        renderCalendar(currentDate);
+    </script>
+</body>
+
+</html>
